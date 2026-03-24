@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Rayeva Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Rayeva Studio</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('web.dashboard') }}" class="nav-link active">Dashboard</a></li>
+                <li><a href="{{ url_for('web.categories_page') }}" class="nav-link">Category Generator</a></li>
+                <li><a href="{{ url_for('web.impact_page') }}" class="nav-link">Impact Reporter</a></li>
+                <li><a href="{{ url_for('web.logout') }}" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <section class="hero">
+            <span class="page-kicker">Mission Control</span>
+            <h1>Welcome, {{ user }}</h1>
+            <p>Build smarter green-commerce stories with AI workflows, clean categorization, and impact reporting.</p>
+        </section>
+
+        <section class="quick-strip">
+            <div class="stat">AI Category Mapping</div>
+            <div class="stat">Impact Report Pipeline</div>
+            <div class="stat">Session-Based Secure Access</div>
+        </section>
+
+        <section class="modules-grid">
+            <div class="module-card">
+                <h2>🏷️ Category Generator</h2>
+                <p>Turn plain product text into optimized category trees, tag sets, and sustainability filter hints.</p>
+                <a href="{{ url_for('web.categories_page') }}" class="btn btn-primary">Open Module</a>
+            </div>
+            <div class="module-card">
+                <h2>📊 Impact Reporter</h2>
+                <p>Submit an order and generate a human-friendly impact narrative backed by measurable values.</p>
+                <a href="{{ url_for('web.impact_page') }}" class="btn btn-primary">Open Module</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

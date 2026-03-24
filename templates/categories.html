@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Generator - Rayeva Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Rayeva Studio</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('web.dashboard') }}" class="nav-link">Dashboard</a></li>
+                <li><a href="{{ url_for('web.categories_page') }}" class="nav-link active">Category Generator</a></li>
+                <li><a href="{{ url_for('web.impact_page') }}" class="nav-link">Impact Reporter</a></li>
+                <li><a href="{{ url_for('web.logout') }}" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <section class="hero" style="margin-bottom: 2rem;">
+            <span class="page-kicker">Module 01</span>
+            <h1>Product Category Generator</h1>
+            <p>Feed product details and receive structured category + tag intelligence ready for storefront and SEO use.</p>
+        </section>
+
+        <div class="section">
+            <h2>Generate Categories</h2>
+            <form id="categoryForm" class="form">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input 
+                        type="text" 
+                        id="productName" 
+                        name="productName" 
+                        required
+                        placeholder="Enter product name (e.g., Bamboo Toothbrush)"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Product Description</label>
+                    <textarea 
+                        id="productDescription" 
+                        name="productDescription" 
+                        required
+                        placeholder="Describe the product features, materials, and sustainability benefits..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">✨ Generate with AI</button>
+                <div id="loadingSpinner" class="loading" style="display: none; margin-top: 1rem;"></div>
+            </form>
+        </div>
+
+        <div id="resultsSection" class="section" style="display: none; margin-top: 2rem;">
+            <h2>Generation Results</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">📂</div>
+                    <div class="metric-label">Primary Category</div>
+                    <div class="metric-value" id="primaryCategory">--</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">🏷️</div>
+                    <div class="metric-label">Sub-Category</div>
+                    <div class="metric-value" id="subCategory">--</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">SEO Tags</h3>
+            <div id="seoTags" class="tags-container"></div>
+
+            <h3>Sustainability Filters</h3>
+            <div id="sustainabilityFilters" class="filters-container"></div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="reset" class="btn btn-secondary" onclick="resetForm()">Generate Another</button>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="message message-error" style="display: none;"></div>
+        <div id="successMessage" class="message message-success" style="display: none;"></div>
+
+        <section class="section" style="margin-top: 2rem;">
+            <h2>Recent Generations</h2>
+            <div class="controls">
+                <button class="btn btn-secondary btn-small" onclick="loadHistory()">↻ Refresh History</button>
+            </div>
+            <div id="historyContainer"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Rayeva Studio. AI-crafted sustainability workflows.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/categories.js') }}"></script>
+</body>
+</html>

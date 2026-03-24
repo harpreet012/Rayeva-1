@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecowise - AI Sustainability Commerce Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🌿 Ecowise</div>
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link active">Dashboard</a></li>
+                <li><a href="/categories" class="nav-link">Category Generator</a></li>
+                <li><a href="/impact" class="nav-link">Impact Reporter</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <section class="hero">
+            <h1>AI-Powered Sustainability Commerce</h1>
+            <p>Automatically categorize sustainable products and track environmental impact with advanced AI technology.</p>
+        </section>
+
+        <section class="modules-grid">
+            <div class="module-card">
+                <h2>🏷️ Category Generator</h2>
+                <p>Advanced AI-powered product categorization and tagging system for sustainable commerce.</p>
+                <ul class="features">
+                    <li>Intelligent product classification</li>
+                    <li>Sub-category suggestions</li>
+                    <li>SEO-optimized tags</li>
+                    <li>Sustainability filters</li>
+                    <li>Full audit logging</li>
+                </ul>
+                <a href="/categories" class="btn btn-primary">Start Generating</a>
+            </div>
+
+            <div class="module-card">
+                <h2>📊 Impact Reporter</h2>
+                <p>Calculate and report environmental impact metrics with AI-generated narratives.</p>
+                <ul class="features">
+                    <li>Automatic impact calculations</li>
+                    <li>Plastic saved estimates</li>
+                    <li>Carbon reduction tracking</li>
+                    <li>AI-powered narratives</li>
+                    <li>Historical reporting</li>
+                </ul>
+                <a href="/impact" class="btn btn-primary">Generate Report</a>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>System Architecture</h2>
+            <div class="architecture-info">
+                <p><strong>Backend:</strong> Flask with SQLAlchemy ORM and SQLite database for reliable data persistence</p>
+                <p><strong>AI Service:</strong> OpenAI GPT-3.5-turbo for intelligent product analysis and reporting</p>
+                <p><strong>Business Logic:</strong> Clean architecture with clear separation of concerns and error handling</p>
+                <p><strong>Frontend:</strong> Responsive dark-themed UI with modern design and excellent UX</p>
+                <p><strong>Logging:</strong> Comprehensive audit trails for all AI interactions and transactions</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Ecowise. Powering sustainable commerce with AI technology.</p>
+    </footer>
+</body>
+</html>

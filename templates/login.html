@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Rayeva Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container main-content" style="max-width: 540px; padding-top: 4rem;">
+        <section class="section">
+            <span class="page-kicker">Secure Access</span>
+            <h1>Welcome Back</h1>
+            <p>Sign in to continue to your AI sustainability workspace.</p>
+            <form method="post" action="{{ url_for('web.login') }}" class="form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+                <button type="submit" class="btn btn-primary">Enter Workspace</button>
+            </form>
+            {% if error %}
+            <div class="message message-error" style="display: block; margin-top: 1rem;">{{ error }}</div>
+            {% endif %}
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

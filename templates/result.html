@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Result - Rayeva Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container main-content" style="max-width: 800px;">
+        <section class="section">
+            <span class="page-kicker">Report Output</span>
+            <h1>Impact Report Result</h1>
+            <p><strong>Order ID:</strong> {{ result.order_id }}</p>
+            <p><strong>Product:</strong> {{ result.product_name }}</p>
+            <p><strong>Quantity:</strong> {{ result.quantity }}</p>
+            <p><strong>Plastic Saved:</strong> {{ result.plastic_saved_kg }} kg</p>
+            <p><strong>Carbon Avoided:</strong> {{ result.carbon_avoided_kg }} kg CO2</p>
+            <p><strong>AI Statement:</strong> {{ result.impact_statement }}</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                <a href="{{ url_for('web.impact_page') }}" class="btn btn-secondary">Generate Another</a>
+                <a href="{{ url_for('web.dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </section>
+    </main>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Reporter - Rayeva Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Rayeva Studio</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('web.dashboard') }}" class="nav-link">Dashboard</a></li>
+                <li><a href="{{ url_for('web.categories_page') }}" class="nav-link">Category Generator</a></li>
+                <li><a href="{{ url_for('web.impact_page') }}" class="nav-link active">Impact Reporter</a></li>
+                <li><a href="{{ url_for('web.logout') }}" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <section class="hero" style="margin-bottom: 2rem;">
+            <span class="page-kicker">Module 02</span>
+            <h1>Sustainability Impact Reporter</h1>
+            <p>Create fast impact snapshots from order data and turn numbers into readable sustainability stories.</p>
+        </section>
+
+        <div class="section">
+            <h2>Generate Impact Report</h2>
+            <form id="impactForm" class="form" method="post" action="{{ url_for('web.generate_report') }}">
+                <div class="form-group">
+                    <label for="orderId">Order ID</label>
+                    <input 
+                        type="text" 
+                        id="orderId" 
+                        name="orderId" 
+                        required
+                        placeholder="Enter order ID (e.g., ORD-2024-001)"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="impactProductName">Product Name</label>
+                    <input 
+                        type="text" 
+                        id="impactProductName" 
+                        name="impactProductName" 
+                        required
+                        placeholder="Enter product name (e.g., Reusable Bottle)"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity (Units)</label>
+                    <input 
+                        type="number" 
+                        id="quantity" 
+                        name="quantity" 
+                        required
+                        min="1"
+                        placeholder="Enter number of units"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">📊 Generate Impact Report</button>
+                <div id="impactLoadingSpinner" class="loading" style="display: none; margin-top: 1rem;"></div>
+            </form>
+        </div>
+
+        <div id="impactResultsSection" class="section" style="display: none; margin-top: 2rem;">
+            <h2>Impact Metrics</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">💧</div>
+                    <div class="metric-label">Plastic Saved</div>
+                    <div class="metric-value" id="plasticSaved">0</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">kg</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">🌍</div>
+                    <div class="metric-label">Carbon Avoided</div>
+                    <div class="metric-value" id="carbonAvoided">0</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">kg CO₂</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon">🌱</div>
+                    <div class="metric-label">Trees Helped</div>
+                    <div class="metric-value" id="treesHelped">0</div>
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.3rem;">equivalent</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">AI Impact Narrative</h3>
+            <div class="impact-text">
+                <p id="impactStatement">Loading...</p>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="reset" class="btn btn-secondary" onclick="resetImpactForm()">Generate Another Report</button>
+            </div>
+        </div>
+
+        <div id="impactErrorMessage" class="message message-error" style="display: none;"></div>
+        <div id="impactSuccessMessage" class="message message-success" style="display: none;"></div>
+
+        <section class="section" style="margin-top: 2rem;">
+            <h2>Recent Impact Reports</h2>
+            <div class="controls">
+                <button class="btn btn-secondary btn-small" onclick="loadImpactHistory()">↻ Refresh History</button>
+            </div>
+            <div id="impactHistoryContainer"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Rayeva Studio. AI-crafted sustainability workflows.</p>
+    </footer>
+
+    {% if error %}
+    <div class="container">
+        <div class="message message-error" style="display: block; margin-top: 1rem;">{{ error }}</div>
+    </div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
